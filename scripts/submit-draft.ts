@@ -16,6 +16,9 @@ export interface PrepareResult {
 export interface PushOptions {
   dryRun?: boolean
   localDraftDir?: string
+  gateway?: string
+  agentToken?: string
+  overwrite?: boolean
   repo?: string
   base?: string
   branch?: string
@@ -23,7 +26,7 @@ export interface PushOptions {
 }
 
 export interface PushResult {
-  mode: 'dry-run' | 'local-draft' | 'github-pr'
+  mode: 'dry-run' | 'local-draft' | 'github-pr' | 'gateway-pr'
   branchName: string
   indexEntry: IndexEntry
   committedPaths: string[]
@@ -31,7 +34,10 @@ export interface PushResult {
   localTargetDir?: string
 }
 
-function collectSubmissionFiles(submissionDir: string, frontmatter: TrackFrontmatter): { relPosixPath: string; absPath: string }[] {
+function collectSubmissionFiles(
+  submissionDir: string,
+  frontmatter: TrackFrontmatter,
+): { relPosixPath: string; absPath: string }[] {
   const draftPrefix = `drafts/${frontmatter.album}/${frontmatter.chapter}/${frontmatter.slug}`
   const files: { relPosixPath: string; absPath: string }[] = [
     {
@@ -106,25 +112,37 @@ function buildDraftIndexEntry(fm: TrackFrontmatter): IndexEntry {
   }
 }
 
-function loadDraftConfig(repoRoot = process.cwd()): { repo?: string; pat?: string; base?: string } {
-  const candidates = [
-    path.join(repoRoot, '.zeppeli-draft.json'),
-    path.join(os.homedir(), '.zeppeli-draft.json'),
-  ]
-  let fileCfg: { repo?: string; pat?: string; base?: string } = {}
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
-      try {
-        fileCfg = { ...fileCfg, ...(JSON.parse(fs.readFileSync(candidate, 'utf-8')) as Record<string, string>) }
-      } catch {
-        // Ignore malformed optional local config
+function loadJsonConfigFiles(filenames: string[], repoRoot = process.cwd()): Record<string, string> {
+  let merged: Record<string, string> = {}
+  for (const name of filenames) {
+    for (const dir of [os.homedir(), repoRoot]) {
+      const candidate = path.join(dir, name)
+      if (fs.existsSync(candidate)) {
+        try {
+          merged = { ...merged, ...(JSON.parse(fs.readFileSync(candidate, 'utf-8')) as Record<string, string>) }
+        } catch {
+          // Ignore malformed optional local config
+        }
       }
     }
   }
+  return merged
+}
+
+function loadDraftConfig(repoRoot = process.cwd()): {
+  repo?: string
+  pat?: string
+  base?: string
+  gatewayUrl?: string
+  agentToken?: string
+} {
+  const fileCfg = loadJsonConfigFiles(['.zeppeli-draft.json', '.zeppeli-showcase.json'], repoRoot)
   return {
     repo: process.env.DRAFT_REPO || fileCfg.repo,
     pat: process.env.DRAFT_GITHUB_PAT || fileCfg.pat,
     base: process.env.DRAFT_BASE_BRANCH || fileCfg.base || 'main',
+    gatewayUrl: process.env.SHOWCASE_GATEWAY_URL || fileCfg.gatewayUrl,
+    agentToken: process.env.SHOWCASE_AGENT_TOKEN || fileCfg.agentToken,
   }
 }
 
@@ -266,6 +284,60 @@ async function pushToGitHubAtomicPr(
   }
 }
 
+export async function pushToGateway(
+  prepared: PrepareResult,
+  options: { gatewayUrl: string; agentToken: string; overwrite?: boolean },
+): Promise<PushResult> {
+  const endpoint = `${options.gatewayUrl.replace(/\/+$/, '')}/drafts`
+  const form = new FormData()
+  const articlePath = path.join(prepared.submissionDir, 'article.md')
+  form.set('article', fs.readFileSync(articlePath, 'utf-8'))
+  if (options.overwrite) {
+    form.set('overwrite', 'true')
+  }
+
+  const assetsDir = path.join(prepared.submissionDir, 'assets')
+  if (fs.existsSync(assetsDir)) {
+    for (const entry of fs.readdirSync(assetsDir, { withFileTypes: true })) {
+      if (!entry.isFile()) continue
+      const buf = fs.readFileSync(path.join(assetsDir, entry.name))
+      const mime = entry.name.toLowerCase().endsWith('.webp') ? 'image/webp' : 'application/octet-stream'
+      form.append('assets', new Blob([buf], { type: mime }), entry.name)
+    }
+  }
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${options.agentToken}`,
+    },
+    body: form,
+  })
+
+  const body = (await res.json()) as {
+    ok?: boolean
+    prUrl?: string
+    branchName?: string
+    indexEntry?: IndexEntry
+    committedPaths?: string[]
+    error?: { code?: string; message?: string }
+  }
+
+  if (!res.ok || !body.ok || !body.indexEntry || !body.branchName || !body.committedPaths) {
+    throw new Error(
+      `Gateway POST /drafts 失败 (${res.status} ${body.error?.code || ''}): ${body.error?.message || res.statusText}`,
+    )
+  }
+
+  return {
+    mode: 'gateway-pr',
+    branchName: body.branchName,
+    indexEntry: body.indexEntry,
+    committedPaths: body.committedPaths,
+    prUrl: body.prUrl,
+  }
+}
+
 export async function pushSubmission(rawDir: string, options: PushOptions = {}): Promise<PushResult> {
   const prepared = await prepareSubmission(rawDir)
   const fm = prepared.frontmatter
@@ -309,13 +381,23 @@ export async function pushSubmission(rawDir: string, options: PushOptions = {}):
   }
 
   const cfg = loadDraftConfig()
+  const gatewayUrl = options.gateway || cfg.gatewayUrl
+  const agentToken = options.agentToken || cfg.agentToken
+  if (gatewayUrl && agentToken && !options.repo && !options.pat) {
+    return pushToGateway(prepared, {
+      gatewayUrl,
+      agentToken,
+      overwrite: options.overwrite,
+    })
+  }
+
   const repo = options.repo || cfg.repo
   const pat = options.pat || cfg.pat
   const base = options.base || cfg.base || 'main'
 
   if (!repo || !pat) {
     throw new Error(
-      '未配置私有草稿仓凭据（DRAFT_REPO / DRAFT_GITHUB_PAT 或 .zeppeli-draft.json）。Phase 1 可加 --local-draft-dir .drafts-local 或 --dry-run 本地验证。',
+      '未配置 Gateway (SHOWCASE_GATEWAY_URL + SHOWCASE_AGENT_TOKEN) 或私有草稿仓凭据 (DRAFT_REPO + DRAFT_GITHUB_PAT)。本地验证可加 --local-draft-dir .drafts-local 或 --dry-run。',
     )
   }
 
@@ -341,7 +423,10 @@ function parseCliArgs(argv: string[]) {
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i]
     if (arg === '--dry-run') options.dryRun = true
+    else if (arg === '--overwrite') options.overwrite = true
     else if (arg === '--local-draft-dir') options.localDraftDir = rest[++i]
+    else if (arg === '--gateway') options.gateway = rest[++i]
+    else if (arg === '--agent-token') options.agentToken = rest[++i]
     else if (arg === '--repo') options.repo = rest[++i]
     else if (arg === '--base') options.base = rest[++i]
     else if (arg === '--branch') options.branch = rest[++i]
@@ -354,7 +439,7 @@ if (isCliEntry) {
   const { command, targetDir, options } = parseCliArgs(process.argv.slice(2))
   if (!command || !targetDir || !['prepare', 'push'].includes(command)) {
     console.error(
-      '用法:\n  npm run submit -- prepare <submissionDir>\n  npm run submit -- push <submissionDir> [--dry-run | --local-draft-dir .drafts-local | --repo owner/repo]',
+      '用法:\n  npm run submit -- prepare <submissionDir>\n  npm run submit -- push <submissionDir> [--dry-run | --local-draft-dir .drafts-local | --gateway <url> | --repo owner/repo]',
     )
     process.exit(1)
   }

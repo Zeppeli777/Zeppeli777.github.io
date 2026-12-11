@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zeppeli-showcase-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "DRAFT_REPO": "Zeppeli777/zeppeli-showcase-drafts",
+    "DRAFT_BASE_BRANCH": "main",
+    "PUBLIC_REPO": "Zeppeli777/Zeppeli777.github.io",
+    "PUBLIC_INDEX_URL": "https://zeppeli777.github.io/index.json",
+    "MAX_PAYLOAD_BYTES": "5242880",
+    "MAX_ASSET_BYTES": "524288"
+  }
+}

@@ -1,0 +1,9 @@
+# Local Wrangler secrets for `npm run dev` (do NOT commit .dev.vars)
+# Fine-grained PAT scoped ONLY to Zeppeli777/zeppeli-showcase-drafts (Contents: R/W, Pull requests: R/W)
+GITHUB_DRAFT_PAT=github_pat_replace_me
+
+# Optional read-only PAT if PUBLIC_REPO is still private while testing GET /notes/content
+# GITHUB_PUBLIC_READ_TOKEN=github_pat_replace_me
+
+# JSON array of per-agent credentials generated via: npm run mint-token -- --id codex --name Codex
+AGENT_TOKENS_JSON=[{"id":"codex","name":"Codex","tokenSha256":"replace_with_sha256_hex","scopes":["draft:write","notes:read"],"enabled":true}]

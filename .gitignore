@@ -1,8 +1,12 @@
 node_modules/
+gateway/node_modules/
+gateway/.wrangler/
+gateway/.dev.vars
 dist/
 .env
 .env.*
 .zeppeli-draft.json
+.zeppeli-showcase.json
 .drafts-local/
 tmp/
 src/generated/

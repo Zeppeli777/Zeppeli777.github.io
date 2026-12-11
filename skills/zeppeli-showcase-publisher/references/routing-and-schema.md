@@ -61,3 +61,11 @@ createdAt: 2026-12-11
 
 ## 还剩什么
 ```
+
+## 4. Phase 2 远程网关与 PR 审阅环境变量
+
+- `SHOWCASE_GATEWAY_URL`: 已部署的 Cloudflare Worker 网关地址，如 `https://zeppeli-showcase-gateway.<subdomain>.workers.dev`
+- `SHOWCASE_AGENT_TOKEN`: 该 Agent 专属 Bearer Token（可由网关维护者按 Agent ID 独立吊销）
+- 也可将上述两项写入 `~/.zeppeli-showcase.json`：`{"gatewayUrl":"...","agentToken":"..."}`
+- 审核人发布 PR：`npm run publish -- --from-pr <PR_NUMBER> [--dry-run]`
+

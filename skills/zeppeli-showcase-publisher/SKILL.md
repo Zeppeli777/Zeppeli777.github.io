@@ -40,25 +40,39 @@ description: >-
 - 是否残留本机用户路径、内网域名/IP、测试账号或真实 API Key / Token？
 - 若属于 `visibility: private-card` 的私有 Skill，是否已移除源码、内部提示词和私密脚本？
 
-### 4. 标准投稿包打包与 CLI 投递（第一层确定性防线）
+### 4. 标准投稿包打包与 CLI 投递（支持 Phase 1 本地 CLI 与 Phase 2 远程网关）
 在临时目录（不要污染业务项目仓库）按如下结构写入投稿包：
 ```text
 submission/
 ├── article.md
 └── assets/              # 可选；封面与正文截图先放入此处
-    ├── cover.png        # 会自动压缩转为 cover.webp
+    ├── cover.png        # 本机有主仓库时自动压缩转为 cover.webp
     └── result-01.png
 ```
-通过统一脚本入口调用展厅仓库 CLI（支持从任意工作区唤起）：
-- 预处理（转 WebP ≤1600px、正则脱敏扫描、Zod Schema 校验）：
-  `node ./scripts/run-cli.mjs submit prepare <submissionDir>`
-- 投递草稿（默认本地模拟仓或经环境变量配置 `DRAFT_REPO` + `DRAFT_GITHUB_PAT` 原子提交 + PR）：
-  `node ./scripts/run-cli.mjs submit push <submissionDir> --local-draft-dir .drafts-local`
-  （若已配置私有草稿仓环境变量，则省略 `--local-draft-dir` 直接发起 GitHub Git Trees 原子提交 PR）
+
+根据当前机器环境二选一投递：
+
+- **模式 A（Phase 2 远程 Cloudflare Worker 网关，无需本地克隆仓库）**：
+  配置环境变量 `SHOWCASE_GATEWAY_URL` 与 `SHOWCASE_AGENT_TOKEN`（或 `~/.zeppeli-showcase.json`），直接运行零依赖客户端：
+  - `node ./scripts/gateway-client.mjs push <submissionDir> [--overwrite]`
+  （若本机恰好有主仓库，也可先运行 `node ./scripts/run-cli.mjs submit prepare <submissionDir>` 完成 WebP 压缩后再 `push`）
+
+- **模式 B（Phase 1 本机主仓库 CLI）**：
+  - 预处理（转 WebP ≤1600px、正则脱敏扫描、Zod Schema 校验）：
+    `node ./scripts/run-cli.mjs submit prepare <submissionDir>`
+  - 投递草稿（自动优先走 `SHOWCASE_GATEWAY_URL`，否则走 `DRAFT_REPO`+`DRAFT_GITHUB_PAT` 原子 PR 或 `--local-draft-dir .drafts-local`）：
+    `node ./scripts/run-cli.mjs submit push <submissionDir>`
+
+### 5. 人工审阅与上线（仅限本人在公开仓执行）
+审核私有草稿仓 PR 无误后，在 `Zeppeli777.github.io` 仓库执行：
+`npm run publish -- --from-pr <PR_NUMBER>`
 
 ## 二、跨 Agent 按需检索工作流（Retrieve on Demand）
 
 **严禁一次性加载全量历史文章。** 需要查找过往踩坑、架构设计或 Agent 述职时：
 1. 先查询轻量索引（仅返回标题、摘要、标签与 `contentPath`）：
-   `node ./scripts/run-cli.mjs search:index --q <关键词> [--album notes] [--tag <标签>]`
-2. 根据摘要判断是否相关；**仅当用户或当前任务明确需要某篇详情时**，才按返回的 `contentPath` 读取对应 `article.md` 正文。
+   - 远程网关模式：`node ./scripts/gateway-client.mjs search --q <关键词> [--album notes] [--tag <标签>]`
+   - 本地仓库模式：`node ./scripts/run-cli.mjs search:index --q <关键词> [--album notes] [--tag <标签>]`
+2. 根据摘要判断是否相关；**仅当用户或当前任务明确需要某篇详情时**，才按 `contentPath` 拉取对应 `article.md` 原文：
+   - 远程网关模式：`node ./scripts/gateway-client.mjs fetch <contentPath>`
+   - 本地仓库模式：`node ./scripts/run-cli.mjs search:index --fetch <contentPath>`

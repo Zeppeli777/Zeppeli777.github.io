@@ -14,7 +14,7 @@
     "publish": "tsx scripts/publish-from-draft.ts",
     "search:index": "tsx scripts/search-index.ts",
     "install:skills": "tsx scripts/install-skills.ts",
-    "test": "vitest run"
+    "test": "vitest run tests"
   },
   "dependencies": {
     "vue": "^3.5.13",

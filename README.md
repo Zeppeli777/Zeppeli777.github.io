@@ -1,6 +1,8 @@
 # Zeppeli Showcase · 个人知识展厅
 
-以 GitHub Pages 静态站点为公开展厅、以私有草稿与轻量索引 `index.json` 为记忆层、以全局 Skill 为跨 Agent 入口的个人知识沉淀与展示系统。前端风格基于 [Zeppeli-Style](https://github.com/Zeppeli777/Zeppeli-Style)。
+以 GitHub Pages 静态站点为公开展厅、以私有草稿仓（`Zeppeli777/zeppeli-showcase-drafts`）与轻量索引 `index.json` 为记忆层、以 Cloudflare Worker 网关与全局 Skill 为多端/多 Agent 统一入口的个人知识沉淀与展示系统。前端风格基于 [Zeppeli-Style](https://github.com/Zeppeli777/Zeppeli-Style)。
+
+线上展厅：https://zeppeli777.github.io/
 
 ## 信息架构（「4+1」专辑模型）
 
@@ -28,16 +30,23 @@ npm test                # 运行 Vitest 自动化测试
 # 1. 预处理投稿包（图片转 WebP + 正则脱敏 + Frontmatter 校验）
 npm run submit -- prepare <submissionDir>
 
-# 2. 投递至本地模拟草稿仓或 GitHub 私有草稿仓（Atomic Commit + PR）
+# 2. 投递至本地模拟草稿仓、私有草稿仓 PR 或 Phase 2 Cloudflare Worker 网关
 npm run submit -- push <submissionDir> --local-draft-dir .drafts-local
-# 真实草稿仓需配置环境变量 DRAFT_REPO 与 DRAFT_GITHUB_PAT（或 .zeppeli-draft.json）
+npm run submit -- push <submissionDir> --repo Zeppeli777/zeppeli-showcase-drafts
+npm run submit -- push <submissionDir> --gateway https://<worker>.workers.dev
 
-# 3. 人工审阅通过后，发布至 content/ 并刷新公开索引
+# 3. 人工审阅通过后，直接从草稿仓 PR 或本地目录发布至 content/ 并刷新公开索引
+npm run publish -- --from-pr <PR_NUMBER> [--dry-run]
 npm run publish -- <approvedTrackDir>
 
-# 4. 跨 Agent 按需检索轻量索引（仅返回摘要与路径，不拉取正文）
+# 4. 跨 Agent 按需检索轻量索引（支持本地 index.json 或远程 Worker 网关，绝不一次性拉全量正文）
 npm run search:index -- --album notes --q 架构
+npm run search:index -- --fetch content/notes/engineering/zeppeli-showcase-architecture/article.md
 
 # 5. 安装全局 Skill 至 Antigravity 与 Codex
 npm run install:skills
 ```
+
+## Phase 2 Cloudflare Worker 网关 (`gateway/`)
+
+`gateway/` 目录提供极薄 API 网关（`POST /drafts` + `GET /notes` + `GET /notes/content`），将 GitHub 写权限收敛在 Worker 服务端，并为每个 Agent 签发可独立吊销的 SHA-256 Bearer Token。部署与 Secret 配置见 [gateway/README.md](gateway/README.md)。

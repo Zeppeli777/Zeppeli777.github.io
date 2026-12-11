@@ -1,0 +1,25 @@
+{
+  "name": "zeppeli-showcase-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker gateway for Zeppeli Showcase (POST /drafts + GET /notes)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "mint-token": "node scripts/mint-agent-token.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
