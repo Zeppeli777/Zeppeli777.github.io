@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Notes 技术手记默认封面">
+  <rect width="600" height="600" fill="#2A1A3F"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#E3A81C" stroke-width="4"/>
+  <g fill="none" stroke="#F4D06A" stroke-width="2.5">
+    <path opacity="0.55" d="M366 24v552M366 366h210M234 366v210M234 498h132"/>
+    <path d="M24 576A342 342 0 0 1 366 234a210 210 0 0 1 210 210 132 132 0 0 1-132 132 78 78 0 0 1-78-78"/>
+  </g>
+  <circle cx="234" cy="264" r="108" fill="#7A53AD" stroke="#FCF8EE" stroke-width="4"/>
+  <circle cx="234" cy="264" r="34" fill="#FCF8EE"/>
+  <text x="48" y="82" fill="#FCF8EE" font-family="Georgia, serif" font-size="36" font-weight="700">DISC 03 · NOTES</text>
+  <text x="48" y="544" fill="#B49BDA" font-family="monospace" font-size="22" letter-spacing="2">ENGINEERING &amp; REPORTS</text>
+</svg>

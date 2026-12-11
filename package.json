@@ -1,0 +1,40 @@
+{
+  "name": "zeppeli-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "个人知识展厅 (Personal Knowledge Showcase & Cross-Agent Memory Hub) · Zeppeli Style",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:content && vite",
+    "validate": "tsx scripts/validate-content.ts",
+    "build:content": "tsx scripts/build-content.ts",
+    "build": "npm run build:content && vue-tsc --noEmit && vite-ssg build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "submit": "tsx scripts/submit-draft.ts",
+    "publish": "tsx scripts/publish-from-draft.ts",
+    "search:index": "tsx scripts/search-index.ts",
+    "install:skills": "tsx scripts/install-skills.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "zeppeli-style": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.15.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "sharp": "^0.35.6",
+    "shiki": "^4.6.1",
+    "tsx": "^4.19.3",
+    "typescript": "~5.9.0",
+    "vite": "^7.0.0",
+    "vite-ssg": "^29.1.0",
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.0.0",
+    "zod": "^4.0.3"
+  }
+}

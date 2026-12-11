@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+.zeppeli-draft.json
+.drafts-local/
+tmp/
+src/generated/
+public/index.json
+public/works/
+public/arsenal/
+public/notes/
+public/off-duty/
+public/samples/
+.DS_Store
+Thumbs.db
