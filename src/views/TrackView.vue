@@ -184,9 +184,9 @@ onBeforeUnmount(() => {
     </header>
 
     <div v-if="sidebarItems.length > 0" class="track-toc-mobile">
-      <ZpDrawer v-model:open="tocOpen" title="曲目目录">
+      <ZpDrawer v-model:open="tocOpen" title="文章目录">
         <template #trigger>
-          <ZpButton variant="outline">展开曲目目录 ({{ sidebarItems.length }})</ZpButton>
+          <ZpButton variant="outline">展开目录 ({{ sidebarItems.length }})</ZpButton>
         </template>
         <div class="zp-menu">
           <a
@@ -206,7 +206,7 @@ onBeforeUnmount(() => {
         <component :is="layoutComponent" :track="track" />
 
         <section v-if="hasRelated" class="related-section" aria-labelledby="related-heading">
-          <h2 id="related-heading">关联曲目与互相引用</h2>
+          <h2 id="related-heading">关联内容与互相引用</h2>
           <div class="related-grid">
             <ZpPanel v-for="refItem in links.outgoing" :key="`out-${refItem.routePath}`">
               <div class="track-card-badges" style="margin-bottom: 0.45rem">
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
 
             <ZpPanel v-for="backItem in links.incoming" :key="`in-${backItem.routePath}`" background="grid">
               <div class="track-card-badges" style="margin-bottom: 0.45rem">
-                <ZpBadge tone="purple" class="zp-badge-rust">被此曲目借鉴 / 引用</ZpBadge>
+                <ZpBadge tone="purple" class="zp-badge-rust">反向引用 / 相关借鉴</ZpBadge>
                 <span class="album-code">{{ getAlbumTitle(backItem.album) }}</span>
               </div>
               <h3 class="track-card-title">
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
   </main>
 
   <main v-else style="padding: 2.5rem 0">
-    <ZpEmptyState title="未找到该曲目" description="该曲目可能尚未发布或路径已变更。">
+    <ZpEmptyState title="未找到该篇内容" description="这篇内容可能尚未发布或路径已变更。">
       <RouterLink to="/" class="zp-action">返回展厅首页</RouterLink>
     </ZpEmptyState>
   </main>

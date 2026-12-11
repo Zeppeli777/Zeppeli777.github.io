@@ -21,7 +21,7 @@ const latestTracks = computed(() => getLatestTracks(6))
         </div>
         <h1>Knowledge<br><em>Showcase</em></h1>
         <p>
-          以音乐专辑与黑胶封套为序：原始笔记留在本地，跨 Agent 共享轻量索引，经过人工审阅的成品按「4+1」专辑上架展厅。
+          原始笔记留在本地，跨 Agent 共享轻量索引，经人工审阅后的作品、手记与灵感按「4+1」分区陈列于展厅。
         </p>
         <div class="cover-actions">
           <RouterLink to="/notes/" class="zp-action">
@@ -45,8 +45,8 @@ const latestTracks = computed(() => getLatestTracks(6))
 
     <section aria-labelledby="albums-heading">
       <div class="section-head">
-        <h2 id="albums-heading">「4+1」专辑唱片架</h2>
-        <p>悬停或聚焦封套，唱盘滑出旋转；点开专辑按章节浏览曲目</p>
+        <h2 id="albums-heading">内容分区</h2>
+        <p>四大核心板块加外部采样箱，点击进入按分类浏览内容</p>
       </div>
 
       <div class="album-grid">
@@ -70,8 +70,8 @@ const latestTracks = computed(() => getLatestTracks(6))
 
     <section v-if="latestTracks.length > 0" aria-labelledby="latest-heading">
       <div class="section-head">
-        <h2 id="latest-heading">近期上架曲目</h2>
-        <p>所有曲目均经脱敏校验与 WebP 媒体预处理</p>
+        <h2 id="latest-heading">近期更新</h2>
+        <p>最新审阅发布的笔记、项目记录与外部参考</p>
       </div>
 
       <div class="track-grid">

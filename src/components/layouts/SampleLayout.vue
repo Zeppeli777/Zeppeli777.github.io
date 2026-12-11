@@ -11,7 +11,7 @@ defineProps<{
   <div>
     <ZpPanel background="grid" style="margin-bottom: 1.65rem">
       <div class="track-card-badges" style="margin-bottom: 0.75rem">
-        <ZpBadge tone="purple" class="zp-badge-rust">采样箱 · Sample Crate</ZpBadge>
+        <ZpBadge tone="purple" class="zp-badge-rust">采样箱 · Samples</ZpBadge>
         <ZpBadge tone="gold" class="zp-badge-checker">轻量灵感卡片</ZpBadge>
       </div>
 

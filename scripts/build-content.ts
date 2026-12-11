@@ -81,7 +81,7 @@ export async function buildContent(repoRoot = process.cwd()): Promise<{
     const coverUrl = fm.cover
       ? `${item.routePath}${fm.cover.replace(/^\.\//, '')}`
       : albumMeta.defaultCover
-    const coverAlt = fm.coverAlt || `${albumMeta.title}专辑默认封面`
+    const coverAlt = fm.coverAlt || `${albumMeta.title}默认封面`
 
     const relatedTrackRefs: RelatedTrackRef[] = (fm.relatedTracks ?? [])
       .map((rel) => trackByRoute.get(normalizeTrackPath(rel)))

@@ -6,8 +6,8 @@ import { ZpEmptyState } from 'zeppeli-style'
 <template>
   <main style="padding: 3rem 0">
     <ZpEmptyState
-      title="404 · 未找到对应唱片或曲目"
-      description="这条路径尚未收录公开曲目，请回到展厅首页重新挑一张专辑。"
+      title="404 · 页面未找到"
+      description="这条路径尚未收录公开内容，请回到展厅首页重新浏览。"
     >
       <RouterLink to="/" class="zp-action">回到展厅首页</RouterLink>
     </ZpEmptyState>

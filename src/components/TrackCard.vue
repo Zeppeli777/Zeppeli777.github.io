@@ -60,7 +60,7 @@ const showCoverThumb = computed(
           :to="refTrack.routePath"
           class="tag-chip"
         >
-          关联曲目：{{ refTrack.title }}
+          关联内容：{{ refTrack.title }}
         </RouterLink>
       </div>
 
@@ -70,7 +70,7 @@ const showCoverThumb = computed(
 
       <footer class="track-card-footer">
         <span>{{ displayDate }} · {{ track.readingMinutes }} 分钟阅读</span>
-        <RouterLink :to="track.routePath">翻开曲目 →</RouterLink>
+        <RouterLink :to="track.routePath">阅读全文 →</RouterLink>
       </footer>
     </article>
   </ZpPanel>

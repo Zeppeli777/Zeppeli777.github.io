@@ -25,7 +25,7 @@ defineProps<{
         >
           <div class="vinyl-disc" aria-hidden="true" />
           <div class="vinyl-sleeve">
-            <img :src="album.defaultCover" :alt="`${album.title}专辑封套`" loading="lazy">
+            <img :src="album.defaultCover" :alt="`${album.title}分区封面`" loading="lazy">
           </div>
         </div>
 
@@ -33,7 +33,7 @@ defineProps<{
           <div class="album-meta-top">
             <span class="album-code">{{ album.trackNumber }}</span>
             <ZpBadge :tone="album.accentTone" :class="album.badgeClass">{{ album.role }}</ZpBadge>
-            <span class="album-code">{{ trackCount }} 首曲目</span>
+            <span class="album-code">{{ trackCount }} 篇内容</span>
           </div>
 
           <h3 class="album-title">

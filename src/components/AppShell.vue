@@ -53,7 +53,7 @@ function handleNavClick(event: MouseEvent) {
 
     <footer class="site-footer">
       <div>
-        <strong>Zeppeli Showcase</strong> · 个人知识展厅（三层分离 · 4+1 专辑体系）
+        <strong>Zeppeli Showcase</strong> · 个人知识展厅（三层分离 · 4+1 分区）
       </div>
       <div class="site-footer-links">
         <a href="/index.json" target="_blank" rel="noopener noreferrer">index.json 轻量索引</a>

@@ -90,7 +90,7 @@ function resetFilters() {
           <div class="vinyl-stage" data-spinning="true" :style="{ '--vinyl-accent': album.vinylLabelColor }">
             <div class="vinyl-disc" aria-hidden="true" />
             <div class="vinyl-sleeve">
-              <img :src="album.defaultCover" :alt="`${album.title}专辑封套`">
+              <img :src="album.defaultCover" :alt="`${album.title}封面`">
             </div>
           </div>
 
@@ -98,7 +98,7 @@ function resetFilters() {
             <div class="album-meta-top">
               <span class="album-code">{{ album.trackNumber }}</span>
               <ZpBadge :tone="album.accentTone" :class="album.badgeClass">{{ album.role }}</ZpBadge>
-              <span class="album-code">共 {{ albumTracks.length }} 首曲目</span>
+              <span class="album-code">共 {{ albumTracks.length }} 篇内容</span>
             </div>
             <h1>{{ album.title }} · {{ album.englishTitle }}</h1>
             <p class="album-liner">{{ album.linerNotes }}</p>
@@ -130,7 +130,7 @@ function resetFilters() {
       </div>
     </div>
 
-    <ZpTabs v-model="activeChapter" :label="`${album.title}章节切换`" :items="chapterTabs">
+    <ZpTabs v-model="activeChapter" :label="`${album.title}分类切换`" :items="chapterTabs">
       <template v-for="tab in chapterTabs" :key="tab.value" #[tab.value]>
         <div v-if="filteredTracksForChapter(tab.value).length > 0" class="track-grid">
           <TrackCard
@@ -142,8 +142,8 @@ function resetFilters() {
 
         <ZpEmptyState
           v-else
-          title="这一轨暂时还没有收录曲目"
-          :description="searchQuery || selectedTag ? '没有符合当前搜索或标签条件的曲目。' : '可通过全局 Skill 或 submit CLI 投递首篇草稿，审核后即可上架。'"
+          title="该分类暂时还没有收录内容"
+          :description="searchQuery || selectedTag ? '没有符合当前搜索或标签条件的内容。' : '可通过全局 Skill 或 submit CLI 投递首篇草稿，审核后即可发布。'"
         >
           <ZpButton v-if="searchQuery || selectedTag || activeChapter !== 'all'" variant="outline" @click="resetFilters">
             清除筛选条件
@@ -155,7 +155,7 @@ function resetFilters() {
   </main>
 
   <main v-else style="padding: 2.5rem 0">
-    <ZpEmptyState title="未找到该专辑" description="请从首页「4+1」唱片架重新选择专辑。">
+    <ZpEmptyState title="未找到该分区" description="请从首页重新选择要浏览的板块。">
       <RouterLink to="/" class="zp-action">返回展厅首页</RouterLink>
     </ZpEmptyState>
   </main>
