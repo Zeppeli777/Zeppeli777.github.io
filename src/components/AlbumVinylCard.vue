@@ -16,7 +16,7 @@ defineProps<{
     class="album-card"
     :class="{ 'album-card-crate': album.group === 'crate' }"
   >
-    <ZpPanel :background="album.group === 'crate' ? 'grid' : 'paper'">
+    <ZpPanel :background="album.group === 'crate' ? 'leather' : 'paper'">
       <div class="album-card-inner">
         <div
           class="vinyl-stage"

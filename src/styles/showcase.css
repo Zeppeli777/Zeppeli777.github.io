@@ -1,117 +1,8 @@
 @import 'zeppeli-style/style.css';
 
-/* Complete KUI token layer from Zeppeli-Style */
-:root {
-  --zp-verdigris-100: #D6E9E0;
-  --zp-verdigris-300: #7FB8A2;
-  --zp-verdigris-500: #2E8A66;
-  --zp-verdigris-700: #1B5741;
-  --zp-verdigris-900: #12352A;
-  --zp-brown-100: #F0E3D2;
-  --zp-brown-300: #C89F78;
-  --zp-brown-500: #8B5E34;
-  --zp-brown-700: #5E3E20;
-  --zp-brown-900: #33210F;
-  --zp-purple-100: #EBE3F5;
-  --zp-purple-300: #B49BDA;
-  --zp-purple-500: #7A53AD;
-  --zp-purple-700: #4E3172;
-  --zp-purple-900: #2A1A3F;
-  --zp-gold-100: #FCF3D7;
-  --zp-gold-300: #F4D06A;
-  --zp-gold-500: #E3A81C;
-  --zp-gold-700: #936812;
-  --zp-gold-900: #5B410B;
-  --zp-rust-100: #F6DCD0;
-  --zp-rust-500: #B0492A;
-  --zp-rust-700: #82341D;
-  --zp-paper-0: #FCF8EE;
-  --zp-paper-50: #F7F1E3;
-  --zp-paper-100: #F0E7D3;
-  --zp-paper-200: #E3D5B8;
-  --zp-ink-900: #2B231C;
-  --zp-ink-700: #4C3F33;
-  --zp-ink-500: #7D6C59;
-  --zp-ink-300: #B0A089;
-  --zp-surface-page: var(--zp-paper-50);
-  --zp-surface-card: var(--zp-paper-0);
-  --zp-surface-tint: var(--zp-verdigris-100);
-  --zp-surface-dark: var(--zp-purple-900);
-  --zp-text-primary: var(--zp-ink-900);
-  --zp-text-secondary: var(--zp-ink-700);
-  --zp-text-tertiary: var(--zp-ink-500);
-  --zp-text-inverse: #FFF9EB;
-  --zp-border-default: #D8C9AC;
-  --zp-border-strong: var(--zp-ink-900);
-  --zp-brand-primary: var(--zp-verdigris-500);
-  --zp-brand-primary-hover: var(--zp-verdigris-700);
-  --zp-brand-secondary: var(--zp-purple-500);
-  --zp-brand-accent: var(--zp-gold-500);
-  --zp-font-display: 'Rye', 'MiSans', Georgia, serif;
-  --zp-font-heading: Georgia, 'MiSans', 'PingFang SC', 'Microsoft YaHei', serif;
-  --zp-font-body: 'MiSans', 'Source Sans 3', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --zp-font-label: 'JetBrains Mono', 'MiSans', ui-monospace, Consolas, monospace;
-  --zp-radius-sm: 4px;
-  --zp-radius-md: 8px;
-  --zp-radius-lg: 14px;
-  --zp-radius-full: 999px;
-  --zp-shadow-card: 0 1px 2px rgb(43 35 28 / 0.07), 0 6px 18px rgb(43 35 28 / 0.06);
-  --zp-shadow-pop: 0 12px 32px rgb(42 26 63 / 0.2);
-  --zp-shadow-comic: 3px 3px 0 var(--zp-ink-900);
-  --zp-green: var(--zp-verdigris-500);
-  --zp-purple: var(--zp-purple-500);
-  --zp-gold: var(--zp-gold-300);
-  --zp-brown: var(--zp-brown-500);
-  --zp-paper: var(--zp-paper-50);
-  --zp-ink: var(--zp-ink-900);
-  --zp-line: var(--zp-border-default);
-}
-
-.zp-panel {
-  border-radius: var(--zp-radius-lg);
-  background: var(--zp-surface-card);
-  border-color: var(--zp-border-default);
-  box-shadow: var(--zp-shadow-card);
-}
-
-.zp-action {
-  border: 2px solid var(--zp-border-strong);
-  border-radius: var(--zp-radius-md);
-  background: var(--zp-brand-primary);
-  color: var(--zp-text-inverse);
-  box-shadow: var(--zp-shadow-comic);
-  font: 650 0.95rem/1.2 var(--zp-font-body);
+/* Ensure RouterLink actions inherit ZpButton visuals without underlines */
+a.zp-action {
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
-}
-
-.zp-action:hover:not(:disabled) {
-  filter: none;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--zp-ink-900);
-  background: var(--zp-brand-primary-hover);
-}
-
-.zp-action-secondary,
-.zp-action-outline {
-  background: var(--zp-surface-card);
-  color: var(--zp-text-primary);
-}
-
-.zp-action-secondary:hover:not(:disabled),
-.zp-action-outline:hover:not(:disabled) {
-  background: var(--zp-paper-100);
-}
-
-.zp-badge {
-  border-radius: var(--zp-radius-full);
-  padding: 0.15em 0.8em;
-}
-
-.zp-code-block {
-  background: var(--zp-surface-dark);
-  border-radius: var(--zp-radius-md);
-  box-shadow: var(--zp-shadow-card);
 }
 
 * {
@@ -124,7 +15,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--zp-surface-page);
+  background-color: var(--zp-surface-page);
+  background-image: var(--zp-parchment-texture);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 96px 96px, 240px 240px;
+  background-attachment: fixed;
   color: var(--zp-text-primary);
   font: 16px/1.68 var(--zp-font-body);
 }
@@ -141,8 +35,56 @@ a {
 }
 
 .site-nav-wrap {
-  border-bottom: 2px solid var(--zp-ink-900);
-  background: var(--zp-surface-page);
+  border-bottom: 2px solid #2c1e12;
+  background-color: color-mix(in srgb, var(--zp-surface-page) 92%, var(--zp-surface-card));
+  box-shadow: 0 2px 0 rgb(216 164 46 / 0.36), 0 4px 10px -4px rgb(42 26 10 / 0.24);
+}
+
+.texture-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1.5px solid #4d3206;
+  border-radius: var(--zp-radius-full);
+  background: linear-gradient(180deg, #fffdf4 0%, #e4cfa8 100%);
+  color: var(--zp-ink-900);
+  font: 750 0.8rem/1 var(--zp-font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2.5px 0 #3a2404, 0 5px 10px -2px rgb(42 26 8 / 0.34), inset 0 1.5px 0 rgb(255 253 242 / 0.85);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.14s ease;
+}
+
+.texture-switch[aria-pressed="true"] {
+  background-color: #daa022;
+  background-image:
+    var(--zp-hammered-gold),
+    linear-gradient(180deg, #fde89a 0%, #dfa222 54%, #a66f0c 100%);
+  color: #241604;
+  text-shadow: 0 1px 0 rgb(255 250 220 / 0.75);
+  box-shadow:
+    0 2.5px 0 #4a2f04,
+    0 6px 14px -2px rgb(68 42 4 / 0.46),
+    inset 0 1.5px 0 rgb(255 252 228 / 0.9),
+    inset 0 -2px 2px rgb(98 62 4 / 0.48);
+}
+
+.texture-switch:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.texture-switch:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 #3a2404;
+}
+
+.texture-switch:focus-visible {
+  outline: 2px solid var(--zp-brand-secondary);
+  outline-offset: 2px;
 }
 
 .site-nav-wrap .zp-nav {
@@ -157,6 +99,7 @@ a {
   font: 700 1.28rem/1.2 var(--zp-font-heading);
   text-decoration: none;
   letter-spacing: -0.02em;
+  text-shadow: 0 1px 0 rgb(255 252 240 / 0.85);
 }
 
 .brand-sub {
@@ -187,12 +130,18 @@ a {
   background: var(--zp-paper-100);
 }
 
+/* Weathered embossed saddle-leather checkerboard strip */
 .checks {
   display: inline-block;
-  width: 52px;
-  height: 8px;
+  width: 64px;
+  height: 12px;
   flex: none;
-  background: repeating-conic-gradient(var(--zp-brown-500) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgb(18 8 2 / 0.36), rgb(224 176 118 / 0.22)),
+    repeating-conic-gradient(#42230d 0 25%, #9c6838 0 50%) 0 0 / 8px 8px;
+  border: 1px solid #2b1507;
+  box-shadow: inset 0 1.5px 2px rgb(16 6 2 / 0.55), 0 1px 0 rgb(255 244 218 / 0.65);
 }
 
 /* Hero Golden Spiral Cover */
@@ -216,12 +165,20 @@ a {
   margin: 0;
   font: 800 clamp(42px, 6.2vw, 76px)/0.96 var(--zp-font-heading);
   letter-spacing: -0.04em;
-  color: var(--zp-verdigris-500);
+  color: #255b48;
+  text-shadow:
+    0 1px 0 rgb(255 252 240 / 0.82),
+    2px 3px 0 #132d25,
+    4px 7px 14px rgb(28 18 8 / 0.24);
 }
 
 .cover-copy h1 em {
   font-style: italic;
-  color: var(--zp-purple-500);
+  color: #4f2c78;
+  text-shadow:
+    0 1px 0 rgb(255 248 232 / 0.78),
+    2px 3px 0 #26123e,
+    4px 7px 14px rgb(34 16 54 / 0.28);
 }
 
 .cover-copy p {
@@ -238,14 +195,50 @@ a {
   align-items: center;
 }
 
+/* Neapolitan purple velvet plaque with hammered brass double frame and sphere rivets */
 .plate {
   position: relative;
   aspect-ratio: 1.618;
   overflow: hidden;
-  background: var(--zp-purple-500);
-  border: 3px double var(--zp-gold-300);
-  border-radius: var(--zp-radius-md);
-  box-shadow: var(--zp-shadow-comic);
+  background-color: #2f1b49;
+  background-image: var(--zp-velvet-texture);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 160px 160px;
+  border: 3px solid #966b1d;
+  border-radius: 10px;
+  box-shadow:
+    0 4px 0 #3f2806,
+    0 7px 0 #241504,
+    0 26px 46px -12px rgb(24 10 38 / 0.72),
+    0 10px 20px -4px rgb(34 18 8 / 0.34),
+    inset 0 0 0 1.5px rgb(252 224 136 / 0.76),
+    inset 0 0 0 5px #1e0d31,
+    inset 0 0 0 6.5px rgb(224 178 72 / 0.78),
+    inset 0 22px 44px rgb(6 2 14 / 0.62),
+    inset 0 -18px 34px rgb(6 2 14 / 0.48);
+}
+
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 12px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: var(--zp-rivet-opacity);
+  background:
+    var(--zp-brass-rivet) left center / 12px 12px no-repeat,
+    var(--zp-brass-rivet) right center / 12px 12px no-repeat;
+  filter: drop-shadow(0 2px 2px rgb(8 3 16 / 0.78));
+}
+
+.plate::before {
+  top: 12px;
+}
+
+.plate::after {
+  bottom: 12px;
 }
 
 .spiral {
@@ -254,16 +247,17 @@ a {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--zp-gold-300);
-  stroke-width: 1.3;
+  stroke: #ebd07c;
+  stroke-width: 1.55;
+  filter: drop-shadow(0 1px 2px rgb(10 4 20 / 0.7));
 }
 
 .plate .zp-ball-view {
   position: absolute;
-  left: 8%;
-  top: 11%;
-  max-width: 46%;
-  filter: drop-shadow(3px 6px 4px rgb(37 27 50 / 0.28));
+  left: 3.5%;
+  top: 3%;
+  max-width: 55%;
+  filter: drop-shadow(8px 14px 14px rgb(10 4 20 / 0.72));
 }
 
 .rotation-hint {
@@ -275,11 +269,13 @@ a {
   position: absolute;
   bottom: 5%;
   left: 8%;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--zp-radius-sm);
+  padding: 0.22rem 0.68rem;
+  border-radius: 5px;
   font: 600 0.74rem/1.4 var(--zp-font-label);
-  color: var(--zp-text-inverse);
-  background: rgb(42 26 63 / 0.78);
+  color: #fce9b3;
+  background: linear-gradient(180deg, rgb(34 16 54 / 0.88), rgb(18 8 30 / 0.92));
+  border: 1px solid rgb(232 186 78 / 0.56);
+  box-shadow: 0 3px 8px rgb(8 2 16 / 0.62), inset 0 1px 0 rgb(252 224 140 / 0.24);
 }
 
 /* Section Headers */
@@ -734,7 +730,9 @@ a {
   margin: 1.5rem 0;
   padding: 0.75rem 1.1rem;
   border-left: 4px solid var(--zp-brand-accent);
-  background: var(--zp-paper-100);
+  background-color: var(--zp-paper-100);
+  background-image: var(--zp-panel-texture);
+  box-shadow: var(--zp-shadow-well);
   border-radius: 0 var(--zp-radius-sm) var(--zp-radius-sm) 0;
   color: var(--zp-text-secondary);
 }
@@ -859,6 +857,72 @@ a {
   }
 }
 
+/* High-contrast styling for the +1 saddle-leather crate card */
+.album-card-crate .zp-leather .album-title {
+  color: #fff6e2;
+}
+
+.album-card-crate .zp-leather .album-title span,
+.album-card-crate .zp-leather .album-code {
+  color: #e2c799;
+}
+
+.album-card-crate .zp-leather .album-liner {
+  color: #f0dfbe;
+}
+
+.album-card-crate .zp-leather .chapter-pill {
+  background: rgb(32 15 6 / 0.52);
+  border-color: rgb(232 190 120 / 0.45);
+  color: #f8e8c8;
+}
+
+.album-card-crate .zp-leather .vinyl-sleeve {
+  border-color: #2b1508;
+  box-shadow: 2px 3px 8px rgb(16 6 2 / 0.55);
+}
+
+/* Flat texture mode fallbacks for Showcase-specific elements */
+[data-zp-texture="flat"] .plate {
+  background-color: var(--zp-purple-500);
+  background-image: none;
+  border: 3px double var(--zp-gold-300);
+  border-radius: var(--zp-radius-sm);
+  box-shadow: none;
+}
+
+[data-zp-texture="flat"] .plate::before,
+[data-zp-texture="flat"] .plate::after {
+  display: none;
+}
+
+[data-zp-texture="flat"] .cover-copy h1 {
+  color: var(--zp-verdigris-500);
+  text-shadow: none;
+}
+
+[data-zp-texture="flat"] .cover-copy h1 em {
+  color: var(--zp-purple-500);
+  text-shadow: none;
+}
+
+[data-zp-texture="flat"] .brand {
+  text-shadow: none;
+}
+
+[data-zp-texture="flat"] .texture-switch {
+  background: var(--zp-surface-card);
+  border-color: var(--zp-ink-900);
+  box-shadow: 2px 2px 0 var(--zp-ink-900);
+  text-shadow: none;
+}
+
+[data-zp-texture="flat"] .checks {
+  background: repeating-conic-gradient(var(--zp-brown-500) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+  border: 0;
+  box-shadow: none;
+}
+
 @media (max-width: 760px) {
   .cover,
   .album-grid,
@@ -866,11 +930,18 @@ a {
   .related-grid,
   .album-filter-bar,
   .album-hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .album-card-inner,
   .album-card-crate .album-card-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .texture-switch {
+    min-height: 32px;
+    padding: 0 0.5rem;
+    font-size: 0.72rem;
+    margin-inline-start: auto;
   }
 }

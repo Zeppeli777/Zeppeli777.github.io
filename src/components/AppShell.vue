@@ -1,10 +1,36 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ZpNav, ZpSteelBall } from 'zeppeli-style'
+import { ZpAtmosphere, ZpNav, ZpSteelBall } from 'zeppeli-style'
 
 const route = useRoute()
 const router = useRouter()
+
+const cinema = ref(true)
+
+function applyTexture(isCinema: boolean) {
+  if (typeof document === 'undefined') return
+  const mode = isCinema ? 'cinema' : 'flat'
+  document.documentElement.dataset.zpTexture = mode
+  try {
+    localStorage.setItem('zeppeli-texture', mode)
+  } catch {
+    // Ignore storage quota or privacy mode errors
+  }
+}
+
+onMounted(() => {
+  try {
+    if (localStorage.getItem('zeppeli-texture') === 'flat') {
+      cinema.value = false
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  applyTexture(cinema.value)
+})
+
+watch(cinema, (value) => applyTexture(value))
 
 const navLinks = [
   { href: '/', label: '首页', icon: 'home' },
@@ -35,6 +61,7 @@ function handleNavClick(event: MouseEvent) {
 </script>
 
 <template>
+  <ZpAtmosphere scope="page" />
   <div class="site-nav-wrap" @click="handleNavClick">
     <div class="site">
       <ZpNav :links="navLinks" :current="currentNav" sticky label="展厅主导航">
@@ -43,6 +70,17 @@ function handleNavClick(event: MouseEvent) {
             <ZpSteelBall :size="30" label="Zeppeli Showcase" />
             <span>Zeppeli Showcase</span>
           </a>
+        </template>
+        <template #actions>
+          <button
+            class="texture-switch"
+            type="button"
+            :aria-pressed="cinema"
+            :aria-label="cinema ? '切换为素面平涂质感' : '切换为西部映画质感'"
+            @click="cinema = !cinema"
+          >
+            {{ cinema ? '✦ 映画' : '◻ 素面' }}
+          </button>
         </template>
       </ZpNav>
     </div>
