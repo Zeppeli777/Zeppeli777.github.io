@@ -9,7 +9,7 @@ import {
   normalizeRelatedTracks,
   validateReportSections,
   type TrackFrontmatter,
-} from './schema'
+} from '../../shared/schema'
 
 export interface ValidatedTrackFile {
   dirPath: string

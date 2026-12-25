@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ZpBadge, ZpIcon, ZpPanel } from 'zeppeli-style'
-import type { RenderedTrack } from '../../scripts/lib/schema'
+import type { RenderedTrack } from '../../shared/schema'
 import { getAlbumTitle, getChapterTitle } from '../data/tracks'
 
 const props = defineProps<{

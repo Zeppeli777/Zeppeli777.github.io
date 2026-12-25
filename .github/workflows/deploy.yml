@@ -34,6 +34,9 @@ jobs:
       - name: Validate content & security rules
         run: npm run validate
 
+      - name: Run tests
+        run: npm test
+
       - name: Build static site
         run: npm run build
 

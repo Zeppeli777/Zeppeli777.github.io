@@ -1,6 +1,6 @@
 import MarkdownIt from 'markdown-it'
 import { createHighlighter, type Highlighter } from 'shiki'
-import type { TocItem } from './schema'
+import type { TocItem } from '../../shared/schema'
 
 let highlighterPromise: Promise<Highlighter> | undefined
 

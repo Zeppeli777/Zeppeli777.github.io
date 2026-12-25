@@ -8,6 +8,7 @@
     "dev": "npm run build:content && vite",
     "validate": "tsx scripts/validate-content.ts",
     "build:content": "tsx scripts/build-content.ts",
+    "typecheck": "npm run build:content && vue-tsc --noEmit",
     "build": "npm run build:content && vue-tsc --noEmit && vite-ssg build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "submit": "tsx scripts/submit-draft.ts",

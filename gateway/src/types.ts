@@ -1,4 +1,6 @@
-import type { AlbumId, TrackLayout } from '../../config/albums'
+import type { IndexEntry } from '../../shared/schema'
+
+export type { IndexEntry }
 
 export type GatewayEnv = Env & {
   readonly GITHUB_DRAFT_PAT?: string
@@ -12,25 +14,6 @@ export interface AgentIdentity {
   id: string
   name: string
   scopes: AgentScope[]
-}
-
-export interface IndexEntry {
-  id: string
-  title: string
-  album: AlbumId
-  chapter: string
-  slug: string
-  layout: TrackLayout
-  authorType: 'human' | 'agent'
-  authorName: string
-  reviewer?: string
-  visibility: 'public' | 'private-card'
-  tags: string[]
-  summary: string
-  status: 'draft' | 'published'
-  updatedAt: string
-  contentPath: string
-  relatedTracks?: string[]
 }
 
 export class HttpError extends Error {

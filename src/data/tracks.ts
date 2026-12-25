@@ -1,5 +1,5 @@
 import { ALBUMS, getAlbum, getChapter, normalizeTrackPath, type AlbumId } from '../../config/albums'
-import type { RenderedTrack, RelatedTrackRef } from '../../scripts/lib/schema'
+import type { RenderedTrack, RelatedTrackRef } from '../../shared/schema'
 import rawTracks from '../generated/tracks.json'
 
 export const allTracks: RenderedTrack[] = rawTracks as RenderedTrack[]

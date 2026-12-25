@@ -5,11 +5,12 @@
   "description": "Cloudflare Worker gateway for Zeppeli Showcase (POST /drafts + GET /notes)",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "dev": "npm run types && wrangler dev",
+    "build": "npm run types && wrangler deploy --dry-run",
+    "deploy": "npm run types && wrangler deploy",
     "types": "wrangler types",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "typecheck": "npm run types && tsc --noEmit",
+    "test": "npm run types && vitest run",
     "mint-token": "node scripts/mint-agent-token.mjs"
   },
   "dependencies": {

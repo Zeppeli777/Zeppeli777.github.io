@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ZpBadge, ZpIcon, ZpPanel } from 'zeppeli-style'
-import type { RenderedTrack } from '../../../scripts/lib/schema'
+import type { RenderedTrack } from '../../../shared/schema'
 
 defineProps<{
   track: RenderedTrack

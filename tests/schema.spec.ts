@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FrontmatterSchema, validateReportSections } from '../scripts/lib/schema'
+import { FrontmatterSchema, validateReportSections } from '../shared/schema'
 
 const validBase = {
   title: '测试曲目',

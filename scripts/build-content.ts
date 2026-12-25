@@ -3,7 +3,7 @@ import path from 'node:path'
 import { ALBUMS, getAlbum, normalizeTrackPath } from '../config/albums'
 import { loadAndValidateContent } from './lib/content-loader'
 import { renderSafeMarkdown } from './lib/markdown'
-import type { IndexEntry, RelatedTrackRef, RenderedTrack } from './lib/schema'
+import { buildIndexEntry, type IndexEntry, type RelatedTrackRef, type RenderedTrack } from '../shared/schema'
 
 function cleanGeneratedPublicDirs(publicDir: string) {
   for (const album of ALBUMS) {
@@ -112,25 +112,7 @@ export async function buildContent(repoRoot = process.cwd()): Promise<{
       referencedBy,
     })
 
-    const updatedAt = fm.updatedAt ?? fm.createdAt
-    indexEntries.push({
-      id: item.id,
-      title: fm.title,
-      album: fm.album,
-      chapter: fm.chapter,
-      slug: fm.slug,
-      layout: fm.layout,
-      authorType: fm.authorType,
-      authorName: fm.authorName,
-      ...(fm.reviewer ? { reviewer: fm.reviewer } : {}),
-      visibility: fm.visibility,
-      tags: fm.tags,
-      summary: fm.summary,
-      status: 'published',
-      updatedAt,
-      contentPath: item.contentPath,
-      ...(fm.relatedTracks?.length ? { relatedTracks: fm.relatedTracks } : {}),
-    })
+    indexEntries.push(buildIndexEntry(fm, 'published'))
   }
 
   renderedTracks.sort((a, b) => {

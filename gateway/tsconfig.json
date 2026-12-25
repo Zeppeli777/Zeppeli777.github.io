@@ -9,13 +9,17 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "zod": ["./node_modules/zod"]
+    }
   },
   "include": [
     "src/**/*.ts",
     "test/**/*.ts",
     "worker-configuration.d.ts",
     "../config/albums.ts",
+    "../shared/**/*.ts",
     "../scripts/lib/sanitizer.ts"
   ]
 }

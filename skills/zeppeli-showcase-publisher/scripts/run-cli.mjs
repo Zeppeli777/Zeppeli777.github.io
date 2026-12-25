@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 
-const DEFAULT_REPO = 'C:\\Users\\86158\\Desktop\\Zeppeli777.github.io'
+const DEFAULT_REPO = path.join(os.homedir(), 'Desktop', 'Zeppeli777.github.io')
 const repoDir = process.env.ZEPPELI_SHOWCASE_REPO || DEFAULT_REPO
 
 if (!fs.existsSync(path.join(repoDir, 'package.json'))) {

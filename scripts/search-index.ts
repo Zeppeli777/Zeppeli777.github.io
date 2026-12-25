@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import type { IndexEntry } from './lib/schema'
+import type { IndexEntry } from '../shared/schema'
 
 export interface SearchQuery {
   album?: string

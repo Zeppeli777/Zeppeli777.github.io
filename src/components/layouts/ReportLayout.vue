@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ZpBadge, ZpPanel, ZpTimeline } from 'zeppeli-style'
-import type { RenderedTrack } from '../../../scripts/lib/schema'
+import type { RenderedTrack } from '../../../shared/schema'
 
 const props = defineProps<{
   track: RenderedTrack

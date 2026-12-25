@@ -1,3 +1,4 @@
+import { buildIndexEntry, upsertIndexEntries } from '../../shared/schema'
 import type { ValidatedSubmission } from './validation'
 import { HttpError, type AgentIdentity, type IndexEntry } from './types'
 
@@ -62,6 +63,22 @@ export async function readRepoTextFile(
 ): Promise<string> {
   const { owner, name } = splitOwnerRepo(repo)
   const encodedPath = filePath.split('/').map(encodeURIComponent).join('/')
+  if (!token) {
+    const encodedRef = ref.split('/').map(encodeURIComponent).join('/')
+    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/${encodedRef}/${encodedPath}`
+    const res = await fetch(rawUrl, {
+      headers: { Accept: 'text/plain', 'User-Agent': 'zeppeli-showcase-gateway' },
+    })
+    if (!res.ok) {
+      const bodyText = await res.text()
+      throw new HttpError(
+        res.status === 404 ? 404 : 502,
+        'GITHUB_RAW_ERROR',
+        `GitHub raw ${res.status} (${rawUrl}): ${bodyText.slice(0, 300)}`,
+      )
+    }
+    return await res.text()
+  }
   const data = await githubRequest<{ content: string; encoding: string }>(
     `/repos/${owner}/${name}/contents/${encodedPath}?ref=${encodeURIComponent(ref)}`,
     token,
@@ -137,28 +154,8 @@ export async function createAtomicDraftPr(params: {
   const baseTreeSha = commitData.tree.sha
 
   const draftPrefix = `drafts/${fm.album}/${fm.chapter}/${fm.slug}`
-  const indexEntry: IndexEntry = {
-    id,
-    title: fm.title,
-    album: fm.album,
-    chapter: fm.chapter,
-    slug: fm.slug,
-    layout: fm.layout,
-    authorType: fm.authorType,
-    authorName: fm.authorName,
-    ...(fm.reviewer ? { reviewer: fm.reviewer } : {}),
-    visibility: fm.visibility,
-    tags: fm.tags,
-    summary: fm.summary,
-    status: 'draft',
-    updatedAt: fm.updatedAt ?? fm.createdAt,
-    contentPath: `${draftPrefix}/article.md`,
-    ...(fm.relatedTracks?.length ? { relatedTracks: fm.relatedTracks } : {}),
-  }
-
-  const nextIndex = [indexEntry, ...existingIndex.filter((item) => item.id !== id)].sort(
-    (a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id),
-  )
+  const indexEntry = buildIndexEntry(fm, 'draft')
+  const nextIndex = upsertIndexEntries(existingIndex, indexEntry)
 
   const treeItems: { path: string; mode: '100644'; type: 'blob'; sha: string }[] = []
 

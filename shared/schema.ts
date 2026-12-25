@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { isValidAlbumChapter, normalizeTrackPath, type AlbumId, type TrackLayout } from '../../config/albums'
+import { isValidAlbumChapter, normalizeTrackPath, type AlbumId, type TrackLayout } from '../config/albums'
 
 const coerceIsoDate = z.preprocess((val) => {
   if (val instanceof Date && !Number.isNaN(val.getTime())) {
@@ -168,4 +168,34 @@ export function validateReportSections(markdownBody: string): string[] {
 export function normalizeRelatedTracks(tracks?: string[]): string[] {
   if (!tracks?.length) return []
   return Array.from(new Set(tracks.map((item) => normalizeTrackPath(item))))
+}
+
+export function buildIndexEntry(fm: TrackFrontmatter, status: 'draft' | 'published'): IndexEntry {
+  const id = `${fm.album}/${fm.chapter}/${fm.slug}`
+  const prefix = status === 'draft' ? 'drafts' : 'content'
+  return {
+    id,
+    title: fm.title,
+    album: fm.album,
+    chapter: fm.chapter,
+    slug: fm.slug,
+    layout: fm.layout,
+    authorType: fm.authorType,
+    authorName: fm.authorName,
+    ...(fm.reviewer ? { reviewer: fm.reviewer } : {}),
+    visibility: fm.visibility,
+    tags: fm.tags,
+    summary: fm.summary,
+    status,
+    updatedAt: fm.updatedAt ?? fm.createdAt,
+    contentPath: `${prefix}/${id}/article.md`,
+    ...(fm.relatedTracks?.length ? { relatedTracks: fm.relatedTracks } : {}),
+  }
+}
+
+export function upsertIndexEntries(existing: IndexEntry[], nextEntry: IndexEntry): IndexEntry[] {
+  const filtered = existing.filter((item) => item.id !== nextEntry.id)
+  return [nextEntry, ...filtered].sort(
+    (a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id),
+  )
 }

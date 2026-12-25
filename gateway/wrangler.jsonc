@@ -4,6 +4,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-11",
   "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "zod": "./node_modules/zod/index.js"
+  },
   "observability": {
     "enabled": true,
     "logs": {

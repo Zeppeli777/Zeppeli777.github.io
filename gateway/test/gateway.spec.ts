@@ -294,6 +294,12 @@ describe('Zeppeli Showcase Worker Gateway', () => {
       if (url.includes('/contents/drafts/notes/agent-reports/test/article.md')) {
         return jsonReply({ encoding: 'base64', content: utf8ToBase64('# Draft Body') })
       }
+      if (url === 'https://raw.githubusercontent.com/Zeppeli777/Zeppeli777.github.io/main/content/notes/engineering/arch/article.md') {
+        return new Response('# Public Body', {
+          status: 200,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        })
+      }
       return jsonReply({ error: `Unexpected fetch ${url}` }, 404)
     })
 
@@ -359,5 +365,20 @@ describe('Zeppeli Showcase Worker Gateway', () => {
     const draftJson = (await resDraftContent.json()) as { source: string; content: string }
     expect(draftJson.source).toBe('draft')
     expect(draftJson.content).toBe('# Draft Body')
+
+    const ctx6 = createExecutionContext()
+    const resPublicContent = await worker.fetch(
+      new Request(
+        'https://gateway.local/notes/content?path=content/notes/engineering/arch/article.md',
+        { headers: { Authorization: `Bearer ${TOKEN_CODEX}` } },
+      ),
+      env,
+      ctx6,
+    )
+    await waitOnExecutionContext(ctx6)
+    expect(resPublicContent.status).toBe(200)
+    const publicJson = (await resPublicContent.json()) as { source: string; content: string }
+    expect(publicJson.source).toBe('public')
+    expect(publicJson.content).toBe('# Public Body')
   })
 })
